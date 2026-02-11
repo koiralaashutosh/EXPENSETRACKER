@@ -1,0 +1,7 @@
+The ExpenseTracker app works by letting users add, view, and delete their income and expense records. The app runs on Node.js and uses Express to manage the requests that come from the user. MongoDB is used to store the data, and Mongoose helps connect the app to MongoDB by defining a structure for the data (called a schema).
+
+When the app starts, it loads some important settings, like how to connect to the database, from a file called .env. The app then connects to MongoDB using Mongoose. The data is saved in the database as transactions - each transaction has an amount, a description, and a type (either income or expense). The schema in the code defines what each transaction should look like.
+
+The app has different parts, or controllers, that handle different tasks. For example, when you add an income or an expense, the controller checks if the data is correct. If everything looks good, it saves the transaction in the database. Another controller handles fetching all transactions so you can see your records. When you want to delete a transaction, the controller looks for it in the database by its ID and removes it.
+
+The server (which is the app running on your computer) listens for requests from the user. When you visit a certain page or click a button, your browser sends a request to the server. For example, when you add a transaction, the app listens for the request and then responds by saving the data in the database. The app then sends a response back to let you know if everything worked or if there was an error.
